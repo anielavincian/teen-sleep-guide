@@ -602,7 +602,10 @@ function initDay() {
   if (!list) return;
   const start = $("#day-start"), form = $("#task-form");
   const saved = store.get("day", null);
-  let tasks = saved && saved.date === localDay() ? saved.tasks : [];
+  // The list is kept from day to day so it doesn't have to be typed in again.
+  // On a new day the ticks are cleared and yesterday's break passes drop off.
+  let tasks = !saved ? [] : saved.date === localDay() ? saved.tasks
+    : saved.tasks.filter((t) => !t.pass).map((t) => Object.assign({}, t, { done: false }));
   if (saved && saved.start) start.value = saved.start;
   let rewards = store.get("rewards", { days: [], used: 0 });
 
@@ -686,6 +689,12 @@ function initDay() {
   $("#pass-btn").addEventListener("click", () => {
     rewards.used++;
     tasks.push({ name: `${PASS_MINUTES} minute break`, type: "Break", mins: PASS_MINUTES, done: false, pass: true });
+    render();
+  });
+  $("#clear-tasks").addEventListener("click", () => {
+    if (!tasks.length || !confirm("Remove everything from your list?")) return;
+    rewards.used = Math.max(0, rewards.used - tasks.filter((t) => t.pass).length);   // unused passes come back
+    tasks = [];
     render();
   });
   start.addEventListener("change", render);
