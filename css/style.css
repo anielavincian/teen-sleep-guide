@@ -468,3 +468,38 @@ button.text-link { background: none; border: 0; padding: 8px; cursor: pointer; f
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 40; width: min(440px, calc(100vw - 32px)); display: flex; align-items: center; gap: 12px; padding: 14px 10px 14px 18px; border-radius: 16px; background: var(--card-2); border: 1px solid var(--line-strong); color: var(--text); box-shadow: 0 12px 32px rgba(0, 0, 0, .35); }
 .toast div { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14.5px; line-height: 1.4; }
 .toast strong { font-size: 16px; color: var(--accent-text); }
+
+/* ================= UI refresh (Dec 2026) ================= */
+/* Phone header: brand, "Can't sleep?", theme and menu on one row. */
+@media (max-width: 760px) {
+  .brand { flex: 1 1 0; min-width: 0; }
+  .brand > span { overflow: hidden; text-overflow: ellipsis; }
+  .header-actions { flex-shrink: 0; }
+}
+@media (max-width: 420px) { .brand svg { display: none; } }
+
+/* Keep the sun and moon clear of the header buttons. */
+body::after { top: 128px; }
+body[data-page="home"]::after { top: 132px; }
+
+/* Home: even rows of cards instead of a lone card on the last row. */
+@media (min-width: 900px) {
+  .learn-grid { grid-template-columns: repeat(6, 1fr); }
+  .learn-grid > :nth-child(-n+2) { grid-column: span 3; }
+  .learn-grid > :nth-child(n+3) { grid-column: span 2; }
+  .tools-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  .tools-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* Phone hero: two equal, full-width buttons. */
+@media (max-width: 600px) {
+  .hero .row .btn { flex: 1 1 100%; justify-content: center; }
+}
+
+/* Planners: the result sits next to (or right under) the inputs; extra tools follow. */
+.two-col > section.stack { align-self: start; }
+@media (min-width: 900px) { .two-col > section.stack { position: sticky; top: 84px; } }
+.extras-wrap { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+.extras-wrap > h2 { margin-bottom: 16px; }
+.extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
