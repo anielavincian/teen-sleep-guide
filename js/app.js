@@ -842,7 +842,66 @@ function initBreath() {
   });
 }
 
+/* ---------- Icons: one hand-drawn line set, added wherever an element has data-icon ---------- */
+const ICONS = {
+  moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  sunrise: '<path d="M5 18a7 7 0 0 1 14 0"/><path d="M2 18h20M12 3v5M9 6l3-3 3 3M4.2 11.2l1.4 1.4M19.8 11.2l-1.4 1.4"/>',
+  sunset: '<path d="M5 18a7 7 0 0 1 14 0"/><path d="M2 18h20M12 3v5M9 5l3 3 3-3M4.2 11.2l1.4 1.4M19.8 11.2l-1.4 1.4"/>',
+  brain: '<path d="M12 5.5A3 3 0 0 0 6.6 4.2 3 3 0 0 0 4.5 8.5a3.2 3.2 0 0 0-.4 5.4A3 3 0 0 0 7 18.5a3 3 0 0 0 5 1.2z"/><path d="M12 5.5a3 3 0 0 1 5.4-1.3 3 3 0 0 1 2.1 4.3 3.2 3.2 0 0 1 .4 5.4 3 3 0 0 1-2.9 4.6 3 3 0 0 1-5 1.2"/><path d="M12 5.5v14.2"/>',
+  book: '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
+  sprout: '<path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path d="M12 10c0-3 2.5-5 6.5-5 0 3-2.5 5-6.5 5z"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+  timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V10M10 2.5h4M18.5 6l1-1"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/>',
+  phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  phoneOff: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2M3 3l18 18"/>',
+  alarm: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M4.5 3.5 2.5 5.5M19.5 3.5l2 2"/>',
+  ball: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 2.5 3 14.5 0 17M12 3.5c-3 2.5-3 14.5 0 17"/>',
+  cloud: '<path d="M7 17.5h10a3.8 3.8 0 0 0 .6-7.5A5.5 5.5 0 0 0 7 9.6a4 4 0 0 0 0 7.9z"/>',
+  storm: '<path d="M7 15h10a3.5 3.5 0 0 0 .6-7A5.5 5.5 0 0 0 7 7.6 3.7 3.7 0 0 0 7 15z"/><path d="M12.5 17 11 20h3l-1.5 2.5"/>',
+  growth: '<path d="M3 17.5 9 11.5l4 4 8-8"/><path d="M15 7.5h6v6"/>',
+  shield: '<path d="M12 3 19 6v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"/><path d="m9 12 2 2 4-4"/>',
+  bolt: '<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/>',
+  repair: '<path d="M20 11.5A8 8 0 0 0 5.6 7.2L4 8.8"/><path d="M4 4v4.8h4.8"/><path d="M4 12.5a8 8 0 0 0 14.4 4.3L20 15.2"/><path d="M20 20v-4.8h-4.8"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.2 2.8 2.8L16 9.5"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>',
+  wind: '<path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/>',
+  bed: '<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="2"/>',
+  cup: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3v3M12.5 3v3"/>',
+  leaf: '<path d="M5 19.5C5 10.5 11 5 20 5c0 9-5.5 15-14.5 15"/><path d="M5 19.5 13 11.5"/>',
+  fog: '<path d="M4 8h16M7 12h12M4 16h13M8 20h8"/>',
+  chart: '<path d="M4 3.5v16.5h16.5"/><path d="M8 16v-4M12.5 16V8M17 16v-6.5"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  anchor: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M4.5 13.5a7.5 7.5 0 0 0 15 0M8.5 11h7"/>',
+  smile: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1-4.5-4.3 6.1-.8z"/>',
+  plus: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  battery: '<rect x="2.5" y="7" width="16.5" height="10" rx="2"/><path d="M21.5 10.5v3M6 10.5v3"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  scale: '<path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8 2.5 14a2.5 2.5 0 0 0 5 0zM19 8l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+  shower: '<path d="M4 20V7a3 3 0 0 1 6 0"/><path d="M7.5 9.5h5a2.5 2.5 0 0 0-5 0z"/><path d="M9 13v.01M11 14.5v.01M13 13v.01M11 17v.01M13.5 16v.01"/>',
+  music: '<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  pen: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  stretch: '<circle cx="12" cy="4.5" r="2"/><path d="M5 9.5l7 1.5 7-1.5M12 11v4l-3.5 5.5M12 15l3.5 5.5"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 4.8"/>',
+  thermo: '<path d="M14 14.5V5a2 2 0 0 0-4 0v9.5a4 4 0 1 0 4 0z"/><path d="M12 9v7.5"/>',
+  question: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.7M12 17v.01"/>',
+};
+const iconSVG = (name) => `<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+function initIcons() {
+  $$("[data-icon]").forEach((el) => {
+    if (el.querySelector(":scope > .ic")) return;
+    const heading = /^H[1-6]$/.test(el.tagName) || el.tagName === "SPAN";
+    el.insertAdjacentHTML("afterbegin", `<span class="ic ${heading ? "ic-inline" : "ic-badge"}">${iconSVG(el.dataset.icon)}</span>`);
+    if (heading) el.classList.add("has-ic");
+  });
+}
+
 renderChrome();
+initIcons();
 initDots();
 initLearn();
 initChecks();

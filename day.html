@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("sleep:theme");t=t?JSON.parse(t):(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="css/style.css?v=17">
+<link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body data-page="day">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
     </section>
 
     <form class="card stack" id="task-form" style="gap:14px">
-      <h2 style="font-size:1.25rem">Add something</h2>
+      <h2 style="font-size:1.25rem" data-icon="plus">Add something</h2>
       <div class="task-fields">
         <label class="task-name">What is it?<input id="task-name" type="text" maxlength="60" placeholder="Math homework" autocomplete="off" required></label>
         <label>Type<select id="task-type"><option>Homework</option><option>Study</option><option>Activity</option><option>Chore</option><option>Other</option></select></label>
@@ -50,7 +50,7 @@
   </div>
 
   <section class="stack">
-    <h2>Tonight's plan</h2>
+    <h2 data-icon="list">Tonight's plan</h2>
     <p id="day-status" aria-live="polite"></p>
     <ol class="tasks" id="tasks"></ol>
     <p class="small muted">Your list is saved, so it's still here tomorrow. Each new day the ticks reset so you can do it again. It's saved on this device and browser only.</p>
@@ -63,7 +63,7 @@
   <h2 id="extras-h">Stars and your sleep buddy</h2>
   <div class="extras">
     <section class="card stack" style="gap:14px">
-      <h3 style="font-size:1.25rem">Your sleep buddy</h3>
+      <h3 style="font-size:1.25rem" data-icon="smile">Your sleep buddy</h3>
       <div class="buddy" data-buddy aria-live="polite"></div>
       <div class="task-fields">
         <label class="task-name">Name<input id="buddy-name" type="text" maxlength="12" autocomplete="off"></label>
@@ -74,7 +74,7 @@
     </section>
 
     <section class="card stack" style="gap:12px">
-      <h3 style="font-size:1.25rem">Stars and break passes</h3>
+      <h3 style="font-size:1.25rem" data-icon="star">Stars and break passes</h3>
       <div class="reward-row">
         <div><div class="reward-num" id="star-count">0</div><div class="small muted">stars earned</div></div>
         <div><div class="reward-num" id="pass-count">0</div><div class="small muted">break passes</div></div>
@@ -94,6 +94,6 @@
 
 <footer id="site-footer"></footer>
 </div>
-<script src="js/app.js?v=17"></script>
+<script src="js/app.js?v=18"></script>
 </body>
 </html>

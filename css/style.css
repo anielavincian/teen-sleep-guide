@@ -503,3 +503,26 @@ body[data-page="home"]::after { top: 132px; }
 .extras-wrap { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
 .extras-wrap > h2 { margin-bottom: 16px; }
 .extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; align-items: start; }
+
+/* ---------- Icons (one line set, tinted by the section's colour) ---------- */
+.ic { display: inline-grid; place-items: center; flex-shrink: 0; color: var(--t, var(--accent-text)); }
+.ic-svg { width: 100%; height: 100%; }
+.ic-badge { width: 46px; height: 46px; padding: 11px; border-radius: 14px; margin-bottom: 12px; background: color-mix(in srgb, var(--t, var(--accent-text)) 15%, transparent); }
+.has-ic { display: flex; align-items: center; gap: 10px; }
+.ic-inline { width: 34px; height: 34px; padding: 7px; border-radius: 11px; background: color-mix(in srgb, var(--t, var(--accent-text)) 15%, transparent); }
+h2.has-ic > .ic-inline { width: 40px; height: 40px; padding: 8px; }
+.topic > header > .ic-badge { width: 64px; height: 64px; padding: 15px; border-radius: 20px; margin-bottom: 16px; }
+.chips span.has-ic { display: inline-flex; gap: 8px; }
+.chips .ic-inline { width: 20px; height: 20px; padding: 0; background: none; }
+/* Section colours for the app pages, so icons are not all one colour. */
+[data-icon="moon"] { --t: var(--t1); }
+[data-icon="bell"], [data-icon="star"] { --t: var(--t3); }
+[data-icon="anchor"], [data-icon="plus"] { --t: var(--t2); }
+[data-icon="smile"], [data-icon="question"] { --t: var(--t4); }
+[data-icon="list"], [data-icon="check"] { --t: var(--t5); }
+.topic [data-icon] { --t: inherit; }
+/* Icon sits beside the card's title instead of above it, so cards stay compact. */
+.card[data-icon] { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 0; align-content: start; }
+.card[data-icon] > .ic-badge { grid-row: 1 / span 12; margin-bottom: 0; align-self: start; }
+.card[data-icon] > :not(.ic) { grid-column: 2; }
+.card[data-icon] > h3 { margin-top: 10px; }
